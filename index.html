@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financeiro do Casamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero__inner">
+      <p class="hero__eyebrow">Financeiro do casamento</p>
+      <h1 class="hero__title">Contagem&nbsp;regressiva</h1>
+
+      <div class="countdown">
+        <svg class="countdown__ring" viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="countdown__track" cx="100" cy="100" r="90"></circle>
+          <circle class="countdown__progress" id="ringProgress" cx="100" cy="100" r="90"></circle>
+        </svg>
+        <div class="countdown__center">
+          <span class="countdown__number" id="daysNumber">--</span>
+          <span class="countdown__label">dias para o grande dia</span>
+        </div>
+      </div>
+
+      <p class="hero__date" id="weddingDateLabel">10 de outubro de 2026</p>
+    </div>
+  </header>
+
+  <!-- SUMMARY -->
+  <section class="summary" aria-label="Resumo financeiro">
+    <div class="summary__stat">
+      <span class="summary__value" id="statTotal">R$ 0</span>
+      <span class="summary__label">Orçamento total</span>
+    </div>
+    <div class="summary__divider" aria-hidden="true"></div>
+    <div class="summary__stat">
+      <span class="summary__value summary__value--paid" id="statPaid">R$ 0</span>
+      <span class="summary__label">Já pago</span>
+    </div>
+    <div class="summary__divider" aria-hidden="true"></div>
+    <div class="summary__stat">
+      <span class="summary__value summary__value--due" id="statDue">R$ 0</span>
+      <span class="summary__label">Falta pagar</span>
+    </div>
+
+    <div class="progress" role="progressbar" aria-label="Percentual pago" aria-valuemin="0" aria-valuemax="100" id="progressBar">
+      <div class="progress__fill" id="progressFill"></div>
+    </div>
+    <p class="progress__caption"><span id="progressPercent">0%</span> do orçamento já pago</p>
+  </section>
+
+  <!-- TABS -->
+  <nav class="tabs" aria-label="Seções">
+    <button class="tabs__btn is-active" data-tab="atual" type="button">Situação atual</button>
+    <button class="tabs__btn" data-tab="previsao" type="button">Planejamento completo</button>
+  </nav>
+
+  <!-- SITUACAO ATUAL -->
+  <section class="panel is-active" id="panel-atual" aria-label="Situação atual dos pagamentos">
+    <div class="panel__head">
+      <div>
+        <h2 class="panel__title">Como está hoje</h2>
+        <p class="panel__hint">Ajuste o quanto já foi pago a cada fornecedor. Tudo é salvo automaticamente neste navegador.</p>
+      </div>
+      <button class="btn btn--primary" id="addRowBtn" type="button">
+        <span aria-hidden="true">+</span> Adicionar fornecedor
+      </button>
+    </div>
+
+    <!-- table head, desktop -->
+    <div class="ledger">
+      <div class="ledger__head" aria-hidden="true">
+        <span class="col-name">Fornecedor</span>
+        <span class="col-num">Valor total</span>
+        <span class="col-num">Pago</span>
+        <span class="col-num">Restante</span>
+        <span class="col-status">Status</span>
+        <span class="col-action"></span>
+      </div>
+      <div class="ledger__body" id="ledgerBody"><!-- rows injected by JS --></div>
+    </div>
+
+    <p class="empty-hint" id="emptyHint" hidden>Nenhum fornecedor por aqui ainda. Use “Adicionar fornecedor” para começar.</p>
+  </section>
+
+  <!-- PREVISAO -->
+  <section class="panel" id="panel-previsao" aria-label="Planejamento de pagamento completo">
+    <div class="panel__head">
+      <div>
+        <h2 class="panel__title">O planejamento original</h2>
+        <p class="panel__hint">Referência mês a mês de como os pagamentos foram previstos, do início ao mês do casamento. Somente leitura.</p>
+      </div>
+    </div>
+
+    <div class="matrix-wrap">
+      <table class="matrix" id="matrixTable">
+        <thead>
+          <tr>
+            <th class="matrix__sticky">Fornecedor</th>
+            <th>Valor</th>
+            <th>Dez</th>
+            <th>Jan</th>
+            <th>Fev</th>
+            <th>Mar</th>
+            <th>Abr</th>
+            <th>Mai</th>
+            <th>Jun</th>
+            <th>Jul</th>
+            <th>Ago</th>
+            <th>Set</th>
+            <th>Out</th>
+            <th>Restante</th>
+          </tr>
+        </thead>
+        <tbody id="matrixBody"><!-- rows injected by JS --></tbody>
+      </table>
+    </div>
+    <p class="matrix-hint">Arraste para o lado para ver todos os meses →</p>
+  </section>
+
+  <footer class="footer">
+    <button class="link-btn" id="resetBtn" type="button">Restaurar dados originais da planilha</button>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
